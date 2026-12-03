@@ -1,0 +1,124 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 6 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -module-name IDDigitalSDK -package-name id_digital_ios_sdk
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import AVFoundation
+import CryptoKit
+import DeveloperToolsSupport
+import Foundation
+import Foundation/*.Bundle*/
+import Foundation/*.ProcessInfo*/
+import Foundation/*.URL*/
+import LocalAuthentication
+import Security
+import Swift
+import SwiftUI
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct DeviceAssociation : Codable, Sendable {
+  public let token: String
+  public let document: Document
+  public let createdAt: String
+  public let idToken: String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(token: String, document: Document, createdAt: String, idToken: String? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum IDDigitalError : Error, LocalizedError {
+  case noInternetConnection(cause: Error? = nil)
+  case timeout(cause: Error? = nil)
+  case unknownHost(cause: Error? = nil)
+  case serviceUnavailable(statusCode: Int, responseBody: String?, cause: Error? = nil)
+  case badResponse(statusCode: Int, responseBody: String?, cause: Error? = nil)
+  case unexpectedResponse(statusCode: Int, responseBody: String?, cause: Error? = nil)
+  case notInitialized
+  case invalidApiKey(reason: String, cause: Error? = nil)
+  case invalidDocument(reason: String, cause: Error? = nil)
+  case tooManyAttempts
+  case deviceNotAssociated
+  case invalidChallengeId(reason: String, cause: Error? = nil)
+  case invalidPin(reason: String, cause: Error? = nil)
+  case challengeValidationFailed(cause: Error? = nil)
+  case transactionNotFound
+  case validationSessionNotFound
+  case sessionHasUncompletedChallenges
+  case forbidden
+  case cameraPermissionDenied(cause: Error? = nil)
+  case userCancelled(cause: Error? = nil)
+  case unknown(cause: Error? = nil)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var errorDescription: String? {
+    get
+  }
+  #endif
+}
+@_hasMissingDesignatedInitializers final public actor IDDigitalClient {
+  public static let shared: IDDigitalSDK.IDDigitalClient
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func initialize(apiKey: String, environment: IDDigitalSDKEnvironment, baseUrl: String? = nil, cognitoAppClientIdOverride: String? = nil) async throws
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func parseAuthenticationLink(url: URL) -> String?
+  #endif
+  @_Concurrency.MainActor final public func associate(from presentingViewController: UIViewController, transactionId: String) async throws -> (idToken: String, validationSessionId: String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor final public func associateViaQrScan(from presentingViewController: UIViewController) async throws -> String?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor final public func validateViaQrScan(from presentingViewController: UIViewController, type: ChallengeType) async throws -> String?
+  #endif
+  final public func isAssociated() async -> Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func getDeviceAssociation() async throws -> DeviceAssociation?
+  #endif
+  final public func removeAssociation() async
+  @_Concurrency.MainActor final public func createValidationSession(from presentingViewController: UIViewController, type: ChallengeType) async throws -> String
+  final public func startActiveTransactionPolling(intervalMs: UInt64 = 10_000, onTransactionDetected: @escaping @Sendable (String) -> Void) async
+  final public func stopActiveTransactionPolling() async
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func completeTransaction(transactionId: String, validationSessionId: String) async throws -> String?
+  #endif
+  @objc deinit
+  @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+  @_semantics("defaultActor") nonisolated final public var unownedExecutor: _Concurrency.UnownedSerialExecutor {
+    get
+  }
+}
+public enum ChallengeType : String, Codable, Sendable {
+  case liveness
+  case pin
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct Document : Codable, Sendable {
+  public let number: String
+  public let type: String
+  public let country: String
+  public init(number: String, type: String, country: String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum IDDigitalSDKEnvironment : Sendable {
+  case staging
+  case production
+  public static func == (a: IDDigitalSDK.IDDigitalSDKEnvironment, b: IDDigitalSDK.IDDigitalSDKEnvironment) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+
+extension IDDigitalSDK.ChallengeType : Swift.Equatable {}
+extension IDDigitalSDK.ChallengeType : Swift.Hashable {}
+extension IDDigitalSDK.ChallengeType : Swift.RawRepresentable {}
+extension IDDigitalSDK.IDDigitalSDKEnvironment : Swift.Equatable {}
+extension IDDigitalSDK.IDDigitalSDKEnvironment : Swift.Hashable {}
