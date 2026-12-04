@@ -15,7 +15,7 @@ let package = Package(
         .package(url: "https://github.com/hmlongco/Factory", from: "2.5.3"),
         .package(url: "https://github.com/aws-amplify/amplify-swift", from: "2.51.0"),
         .package(url: "https://github.com/aws-amplify/amplify-ui-swift-liveness", from: "1.4.2"),
-        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.2")
+        .package(url: "https://github.com/airbnb/lottie-spm.git", exact: "4.5.2")
     ],
     targets: [
         .binaryTarget(
